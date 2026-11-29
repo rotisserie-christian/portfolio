@@ -29,8 +29,8 @@ export function ProjectLink({ href, label, className }) {
     );
 }
 
-export function ExpandableRow({ title, children }) {
-    const [isOpen, setIsOpen] = useState(false);
+export function ExpandableRow({ title, children, defaultOpen = false }) {
+    const [isOpen, setIsOpen] = useState(defaultOpen);
     const buttonLabel = isOpen ? `Collapse ${title}` : `Expand ${title}`;
 
     return (

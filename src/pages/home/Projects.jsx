@@ -2,7 +2,9 @@ import { ExpandableRow, ProjectLink, paragraphClass } from "@/components/ui/Expa
 import MusicComposerDemo from "./MusicComposerDemo";
 import ShaderDemo from "./ShaderDemo";
 
-export default function Projects() {
+const demoButtonClass = "btn btn-outline border-cyan-200/25 border-2 text-cyan-100";
+
+export default function Projects({ onLoadStarfield, starfieldRowOpen = false }) {
     return (
         <section className="flex items-center justify-center w-full">
             <div className="flex flex-col mb-10 lg:mb-16 items-stretch w-full max-w-5xl px-4">
@@ -19,6 +21,37 @@ export default function Projects() {
                         <ExpandableRow title="Music Visuals">
                             <ShaderDemo />
                         </ExpandableRow>
+
+                        <div data-section="starfield" className="scroll-mt-28">
+                            <ExpandableRow title="Starfield Background" defaultOpen={starfieldRowOpen}>
+                                <p className={paragraphClass}>
+                                    I made this by modifying an existing starfield background to add an orbiting effect.
+                                </p>
+                                <p className={paragraphClass}>
+                                    It got me interested in shaders because it caused me to stumble into some of the general concepts. 
+                                </p>
+                                <div className="mt-4">
+                                    <button
+                                        type="button"
+                                        className={demoButtonClass}
+                                        onClick={onLoadStarfield}
+                                    >
+                                        Load demo
+                                    </button>
+                                </div>
+                                <p className={paragraphClass}>
+                                    Stars are drawn on the canvas at random coordinates, excluding a given radius around the center.
+                                </p>
+                                <p className={paragraphClass}>
+                                    Each frame, the x and y offsets are used to compute the hypotenuse of a right triangle, 
+                                    which determines the distance from the center.
+                                </p>
+                                <p className={paragraphClass}>
+                                    The angle from the center gets rotated over time, with a strength multiplier that produces a faster rotation 
+                                    for stars closer to the center.
+                                </p>
+                            </ExpandableRow>
+                        </div>
 
                         <ExpandableRow title="Music Composer">
                             <p className={paragraphClass}>
