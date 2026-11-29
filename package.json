@@ -15,8 +15,6 @@
     "@supabase/supabase-js": "^2.101.0",
     "@tailwindcss/vite": "^4.1.10",
     "autoprefixer": "^10.4.21",
-    "butterchurn": "^2.6.7",
-    "butterchurn-presets": "^2.4.7",
     "clsx": "^2.1.1",
     "daisyui": "^5.0.43",
     "postcss": "^8.5.5",

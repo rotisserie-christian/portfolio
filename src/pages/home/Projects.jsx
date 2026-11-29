@@ -1,5 +1,4 @@
 import { ExpandableRow, ProjectLink, paragraphClass } from "@/components/ui/ExpandableRow";
-import MusicComposerDemo from "./MusicComposerDemo";
 import ShaderDemo from "./ShaderDemo";
 
 const demoButtonClass = "btn btn-outline border-cyan-200/25 border-2 text-cyan-100";
@@ -52,34 +51,6 @@ export default function Projects({ onLoadStarfield, starfieldRowOpen = false }) 
                                 </p>
                             </ExpandableRow>
                         </div>
-
-                        <ExpandableRow title="Music Composer">
-                            <p className={paragraphClass}>
-                                My biggest project is a website for creating reactive visuals from music.
-                            </p>
-                            <p className={paragraphClass}>
-                                Providing music ready to use is a great way to engage users, but the bandwidth adds up fast.
-                            </p>
-                            <p className={paragraphClass}>
-                                To get the most variety for the least data, I built a composer on-site.
-                                That way we only need to transfer the sequence, and the client reconstructs the song using samples and synthesized sounds.
-                            </p>
-                            <MusicComposerDemo />
-                            <p className={paragraphClass}>
-                                Music is written using two separate step sequencer components, one for drums and the other for instruments.
-                            </p>
-                            <p className={paragraphClass}>
-                                Each composer reads and modifies data in a ToneJS sequence. Sequence data is stored in refs. Using state would rerender the
-                                component and recreate the sequence instance on every step, which causes stale closures and noticeable latency at higher BPMs.
-                                During playback, the callback reads the current sequence from the ref and decides whether to trigger a sound.
-                            </p>
-                            <p className={paragraphClass}>
-                                The currently playing step in both sequencers is highlighted during playback. Doing that with state would rerender on every step.
-                                Instead, the current step is stored as a ref and updated by Tone. The same callback that triggers audio also updates the DOM,
-                                moving the highlighting from the previous step to the current one. That keeps the UI in sync with audio and only rerenders when
-                                the sequence changes or playback stops.
-                            </p>
-                        </ExpandableRow>
 
                         <ExpandableRow title="Prerendering for SPAs">
                             <p className={paragraphClass}>

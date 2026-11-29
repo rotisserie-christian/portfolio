@@ -1,5 +1,5 @@
 ### Components
-- **`/crayonbrain`** - Drum sequencer and butterchurn visualizer 
+- **`/visuals`** - Shader music visuals 
 - **`/contact`** - Form for leaving a message 
 - **`/starfield`** - Space background animation
 - **`/ui`** - Shared UI components 

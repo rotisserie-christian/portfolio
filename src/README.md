@@ -1,5 +1,5 @@
 ### /src
-- **`/assets`** - Single shot audio samples and crayonbrain logo
+- **`/assets`** - Single shot audio samples
 - **`/components`** - Feature directories 
 - **`/contexts`** - Shared state
 - **`/pages`** - Home page

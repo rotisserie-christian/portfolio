@@ -3,8 +3,6 @@
 
 # Dependencies 
 ### Audio / Visual 
-- **`butterchurn`** - WebGL music visualizer
-- **`butterchurn-presets`** - Visualizer preset library
 - **`tone`** - Web Audio framework
 ### Design / Styling
 - **`tailwindcss`** - CSS framework

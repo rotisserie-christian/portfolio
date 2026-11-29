@@ -1,6 +1,4 @@
 ## src/components/ui
-- **`Accordion.jsx`** - Collapsible section with a header bar and expandable content
-- **`CustomSlider.jsx`** - Slider for tempo, and other future controllers
 - **`ErrorBoundary.tsx`** - Isolates descendant render failures and displays a resettable fallback
 - **`ExpandableRow.jsx`** - Collapsible document row and internal/external project link helpers
 - **`Footer.jsx`** - Footer with GitHub and LinkedIn profile links

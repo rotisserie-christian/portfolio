@@ -23,9 +23,6 @@ export default defineConfig({
             if (id.includes('tone')) {
               return 'tone-vendor';
             }
-            if (id.includes('butterchurn')) {
-              return 'butterchurn-vendor';
-            }
             if (id.includes('three')) {
               return 'three-vendor';
             }

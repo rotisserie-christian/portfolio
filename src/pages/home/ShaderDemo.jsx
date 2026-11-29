@@ -1,6 +1,6 @@
-import ShaderControls from '@/components/crayonbrain/visuals/ShaderControls';
-import ShaderVisual from '@/components/crayonbrain/visuals/ShaderVisual';
-import { useShaderDemoTrack } from '@/components/crayonbrain/visuals/useShaderDemoTrack';
+import ShaderControls from '@/components/visuals/ShaderControls';
+import ShaderVisual from '@/components/visuals/ShaderVisual';
+import { useShaderDemoTrack } from '@/components/visuals/useShaderDemoTrack';
 
 export default function ShaderDemo() {
   const track = useShaderDemoTrack();

@@ -1,11 +1,5 @@
 import { useCallback, useEffect, useRef, useState } from 'react';
 import * as Tone from 'tone';
-import {
-  createSequencerInstanceId,
-  hasOtherSequencers,
-  registerSequencerStop,
-  stopOtherSequencers,
-} from '@/components/crayonbrain/utils/sequencerPlayback';
 import kick from '@/assets/kick.wav';
 import snare from '@/assets/snare.wav';
 import snare2 from '@/assets/snare2.wav';
@@ -63,11 +57,9 @@ const buildEvents = () => {
 const EVENTS = buildEvents();
 
 /**
- * The crayonbrain demo loop: four bars of drums plus the triangle lead.
+ * The demo loop: four bars of drums plus the triangle lead.
  * The mix feeds the ripple FFT and the logo ring. The lead alone feeds
- * the ripple waveform figure. Playback is scheduled on the shared
- * Transport clock, and that clock is left running while another
- * sequencer is mounted.
+ * the ripple waveform figure. Playback is scheduled on Tone's Transport.
  */
 export const useShaderDemoTrack = () => {
   const [isPlaying, setIsPlaying] = useState(false);
@@ -79,7 +71,6 @@ export const useShaderDemoTrack = () => {
   const [logoAnalyser, setLogoAnalyser] = useState(null);
 
   const graphRef = useRef(null);
-  const instanceIdRef = useRef(0);
   const isPlayingRef = useRef(false);
   const isLoopingRef = useRef(true);
   const scrubbingRef = useRef(false);
@@ -107,12 +98,10 @@ export const useShaderDemoTrack = () => {
       isPlayingRef.current = false;
       setIsPlaying(false);
     }
-    if (!hasOtherSequencers(instanceIdRef.current)) {
-      try {
-        if (Tone.getTransport().state !== 'stopped') Tone.getTransport().stop();
-      } catch {
-        // transport may already be stopped
-      }
+    try {
+      if (Tone.getTransport().state !== 'stopped') Tone.getTransport().stop();
+    } catch {
+      // transport may already be stopped
     }
   }, []);
 
@@ -199,10 +188,6 @@ export const useShaderDemoTrack = () => {
     setWaveAnalyser(leadNode);
     setLogoAnalyser(logoNode);
 
-    const instanceId = createSequencerInstanceId();
-    instanceIdRef.current = instanceId;
-    const unregister = registerSequencerStop(instanceId, () => stopRef.current());
-
     Tone.loaded().then(() => {
       if (!disposed) setIsInitializing(false);
     }).catch(() => {
@@ -212,7 +197,6 @@ export const useShaderDemoTrack = () => {
     return () => {
       disposed = true;
       stopRef.current();
-      unregister();
       try {
         part.dispose();
         synth.dispose();
@@ -267,7 +251,6 @@ export const useShaderDemoTrack = () => {
     if (Tone.getContext().state !== 'running') {
       await Tone.start();
     }
-    stopOtherSequencers(instanceIdRef.current);
     Tone.getTransport().bpm.value = DEMO_TRACK_BPM;
     if (Tone.getTransport().state !== 'started') {
       Tone.getTransport().start();
