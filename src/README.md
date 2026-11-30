@@ -1,5 +1,5 @@
 ### /src
-- **`/assets`** - Single shot audio samples
+- **`/assets`** - Single shot audio samples and the logo
 - **`/components`** - Feature directories 
 - **`/contexts`** - Shared state
 - **`/pages`** - Home page

@@ -1,6 +1,6 @@
 import { useRef } from 'react';
 import PropTypes from 'prop-types';
-import cb from './cb.png';
+import cb from '@/assets/cb.png';
 import ShaderVisualizer from './shader/ShaderVisualizer';
 import { useLogoPulseVisualizer } from './logopulse/hooks/useLogoPulseVisualizer';
 import { LOGOPULSE_COLOR_HEX } from './logopulse/logoPulseConstants';
