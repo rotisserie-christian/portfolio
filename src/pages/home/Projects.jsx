@@ -23,10 +23,8 @@ export default function Projects({ onLoadStarfield, starfieldRowOpen = false }) 
                             <p className={paragraphClass}>
                                 My biggest project is a website for creating reactive visuals from music.
                             </p>
-                            {musicDemoOpen ? (
-                                <ShaderDemo onClose={() => setMusicDemoOpen(false)} />
-                            ) : (
-                                <div className="mt-4">
+                            <div className="mt-4 flex flex-row flex-wrap items-center gap-3">
+                                {!musicDemoOpen && (
                                     <button
                                         type="button"
                                         className={demoButtonClass}
@@ -34,7 +32,11 @@ export default function Projects({ onLoadStarfield, starfieldRowOpen = false }) 
                                     >
                                         Load demo
                                     </button>
-                                </div>
+                                )}
+                                <ProjectLink href="https://crayonbrain.com/" label="Visit site" className="mt-0" />
+                            </div>
+                            {musicDemoOpen && (
+                                <ShaderDemo onClose={() => setMusicDemoOpen(false)} />
                             )}
                             <p className={paragraphClass}>
                                 Reactivity comes from splitting the audio into a series of bands, and then wiring each of those to 
