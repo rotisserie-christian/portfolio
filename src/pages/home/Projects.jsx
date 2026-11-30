@@ -60,7 +60,7 @@ export default function Projects({ onLoadStarfield, starfieldRowOpen = false }) 
                                 <p className={paragraphClass}>
                                     It got me interested in shaders because it caused me to stumble into some of the general concepts. 
                                 </p>
-                                <div className="mt-4">
+                                <div className="mt-4 flex flex-row flex-wrap items-center gap-3">
                                     <button
                                         type="button"
                                         className={demoButtonClass}
@@ -68,6 +68,12 @@ export default function Projects({ onLoadStarfield, starfieldRowOpen = false }) 
                                     >
                                         Load demo
                                     </button>
+                                    <ProjectLink
+                                        href="https://github.com/rotisserie-christian/portfolio/tree/master/src/components/starfield"
+                                        label="GitHub"
+                                        icon="github"
+                                        className="mt-0"
+                                    />
                                 </div>
                                 <p className={paragraphClass}>
                                     Stars are drawn on the canvas at random coordinates, excluding a given radius around the center.
@@ -92,7 +98,7 @@ export default function Projects({ onLoadStarfield, starfieldRowOpen = false }) 
                                 Migrating the whole application to an SSR framework can be hard to justify when only a few
                                 routes need to be crawlable, so I built a small post-build prerendering script instead.
                             </p>
-                            <ProjectLink href="https://github.com/rotisserie-christian/simple-prerender" label="GitHub" />
+                            <ProjectLink href="https://github.com/rotisserie-christian/simple-prerender" label="GitHub" icon="github" />
                             <p className={paragraphClass}>
                                 After Vite builds the site, the script opens each configured route in headless Chromium,
                                 waits for the page to render, and saves the resulting HTML to the matching path in

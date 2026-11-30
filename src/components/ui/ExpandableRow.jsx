@@ -1,13 +1,18 @@
 import { useState } from "react";
 import { Link } from "react-router-dom";
-import { FaArrowRight, FaMinus, FaPlus } from "react-icons/fa";
+import { FaArrowRight, FaGithub, FaMinus, FaPlus } from "react-icons/fa";
 import { cn } from "@/utils/cn";
 
 export const paragraphClass = "text-base mt-4 ubuntu-regular text-neutral-content/75 text-left";
 
-export function ProjectLink({ href, label, className }) {
+export function ProjectLink({ href, label, className, icon }) {
     const classes = cn("btn btn-outline border-cyan-200/25 border-2 mt-4 text-cyan-100", className);
-    const content = (
+    const content = icon === "github" ? (
+        <>
+            <FaGithub />
+            {label}
+        </>
+    ) : (
         <>
             {label}
             <FaArrowRight />
