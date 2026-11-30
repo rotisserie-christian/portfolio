@@ -67,6 +67,20 @@ export default function Home() {
                         </p>
                     </header>
 
+                    <div data-section="summary" className="w-full">
+                        <section className="flex w-full justify-center">
+                            <div className="flex flex-col mb-10 lg:mb-16 items-stretch w-full max-w-5xl px-4">
+                                <h2 className="scroll-mt-28 text-2xl lg:text-3xl ubuntu-bold text-neutral-content/85 text-left">
+                                    Summary
+                                </h2>
+                                <p className="text-base mt-4 ubuntu-regular text-neutral-content/75 text-left">
+                                    I started writing python scripts in 2020, then I got into webdev and making complex UIs with React. 
+                                    Now I'm learning about shaders, and working on a stock video library for abstract music visuals.
+                                </p>
+                            </div>
+                        </section>
+                    </div>
+
                     <div data-section="projects" className="w-full">
                         <ErrorBoundary name="Projects">
                             <Projects

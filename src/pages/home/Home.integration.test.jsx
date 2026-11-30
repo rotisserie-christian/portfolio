@@ -23,6 +23,7 @@ describe('Home Page Integration', () => {
 
     expect(screen.getByRole('heading', { level: 1, name: 'Christian Waters' })).toBeInTheDocument();
     expect(screen.getAllByRole('heading', { level: 2 }).map((heading) => heading.textContent)).toEqual([
+      'Summary',
       'Projects',
       'Contact',
     ]);
