@@ -47,10 +47,10 @@ export function ExpandableRow({ title, children, defaultOpen = false }) {
                 aria-label={buttonLabel}
                 onClick={() => setIsOpen((open) => !open)}
             >
-                <h3 className="text-lg lg:text-xl text-neutral-content/85 ubuntu-semibold text-left min-w-0">
+                <span className="text-lg lg:text-xl text-neutral-content/85 ubuntu-semibold text-left min-w-0">
                     {title}
-                </h3>
-                <div className="flex-1 h-px bg-neutral-content/20 min-w-4" aria-hidden="true" />
+                </span>
+                <span className="block flex-1 h-px bg-neutral-content/20 min-w-4" aria-hidden="true" />
                 <span className="btn btn-square btn-outline border-neutral-content/10 border-2 shrink-0 pointer-events-none">
                     {isOpen ? <FaMinus className="text-neutral-content/85" /> : <FaPlus className="text-neutral-content/85" />}
                 </span>
