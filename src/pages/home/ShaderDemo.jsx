@@ -1,13 +1,14 @@
+import PropTypes from 'prop-types';
 import ShaderControls from '@/components/visuals/ShaderControls';
 import ShaderVisual from '@/components/visuals/ShaderVisual';
 import { useShaderDemoTrack } from '@/components/visuals/useShaderDemoTrack';
 
-export default function ShaderDemo() {
+export default function ShaderDemo({ onClose }) {
   const track = useShaderDemoTrack();
 
   return (
-    <div className="mt-4 flex w-full flex-col items-stretch gap-4 lg:flex-row">
-      <div className="relative h-[500px] w-full overflow-hidden rounded-xl bg-black lg:w-1/2">
+    <div className="mt-4 flex w-full flex-col items-stretch gap-4">
+      <div className="relative h-[500px] w-full overflow-hidden rounded-xl bg-black">
         <ShaderVisual
           isPlaying={track.isPlaying}
           shaderAnalyser={track.shaderAnalyser}
@@ -15,9 +16,9 @@ export default function ShaderDemo() {
           logoAnalyser={track.logoAnalyser}
         />
       </div>
-      <div className="w-full lg:w-1/2">
+      <div className="w-full">
         <ShaderControls
-          fileName={track.fileName}
+          onClose={onClose}
           isPlaying={track.isPlaying}
           isLooping={track.isLooping}
           isInitializing={track.isInitializing}
@@ -33,3 +34,7 @@ export default function ShaderDemo() {
     </div>
   );
 }
+
+ShaderDemo.propTypes = {
+  onClose: PropTypes.func,
+};

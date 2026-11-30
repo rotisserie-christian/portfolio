@@ -1,9 +1,11 @@
+import { useState } from "react";
 import { ExpandableRow, ProjectLink, paragraphClass } from "@/components/ui/ExpandableRow";
 import ShaderDemo from "./ShaderDemo";
 
 const demoButtonClass = "btn btn-outline border-cyan-200/25 border-2 text-cyan-100";
 
 export default function Projects({ onLoadStarfield, starfieldRowOpen = false }) {
+    const [musicDemoOpen, setMusicDemoOpen] = useState(false);
     return (
         <section className="flex items-center justify-center w-full">
             <div className="flex flex-col mb-10 lg:mb-16 items-stretch w-full max-w-5xl px-4">
@@ -18,7 +20,34 @@ export default function Projects({ onLoadStarfield, starfieldRowOpen = false }) 
                     />
                     <div className="flex flex-col items-stretch gap-4 pl-6">
                         <ExpandableRow title="Music Visuals">
-                            <ShaderDemo />
+                            <p className={paragraphClass}>
+                                My biggest project is a website for creating reactive visuals from music.
+                            </p>
+                            {musicDemoOpen ? (
+                                <ShaderDemo onClose={() => setMusicDemoOpen(false)} />
+                            ) : (
+                                <div className="mt-4">
+                                    <button
+                                        type="button"
+                                        className={demoButtonClass}
+                                        onClick={() => setMusicDemoOpen(true)}
+                                    >
+                                        Load demo
+                                    </button>
+                                </div>
+                            )}
+                            <p className={paragraphClass}>
+                                Reactivity comes from splitting the audio into a series of bands, and then wiring each of those to 
+                                different features on a canvas. 
+                            </p>
+                            <p className={paragraphClass}>
+                                For the logo pulse, bars are drawn around a mirrored semicircle, with bass wired to the top position and 
+                                treble around the edges. 
+                            </p>
+                            <p className={paragraphClass}>
+                                For the backdrop, waves emanate from the center in the shape of the audio&apos;s waveform. Sine waves 
+                                draw a circle, triangle waves a diamond, and square waves a square. 
+                            </p>
                         </ExpandableRow>
 
                         <div data-section="starfield" className="scroll-mt-28">

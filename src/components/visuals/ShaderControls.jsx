@@ -4,15 +4,8 @@ import { FaPlay, FaStop, FaUndo } from 'react-icons/fa';
 import { MdLoop } from 'react-icons/md';
 import LoadingSpinner from '@/components/ui/LoadingSpinner';
 
-const formatTime = (seconds) => {
-  const safe = Number.isFinite(seconds) && seconds > 0 ? seconds : 0;
-  const mins = Math.floor(safe / 60);
-  const secs = Math.floor(safe % 60);
-  return `${mins}:${secs.toString().padStart(2, '0')}`;
-};
-
 const ShaderControls = ({
-  fileName = 'Demo track',
+  onClose,
   isPlaying = false,
   isLooping = true,
   isInitializing = false,
@@ -36,15 +29,18 @@ const ShaderControls = ({
   };
 
   return (
-    <div className="flex h-full flex-col justify-center gap-4 rounded-xl bg-base-200/40 p-4">
-      <div>
-        <p className="text-lg text-neutral-content/85 ubuntu-semibold">{fileName}</p>
-        <p className="text-sm text-neutral-content/60">
-          {formatTime(clampedTime)} / {formatTime(safeDuration)}
-        </p>
-      </div>
+    <div className="flex flex-col items-center gap-4 rounded-xl bg-base-200/40 p-4">
+      {onClose && (
+        <button
+          type="button"
+          onClick={onClose}
+          className="btn btn-outline border-cyan-200/25 border-2 text-cyan-100"
+        >
+          Close demo
+        </button>
+      )}
 
-      <div className="flex flex-row flex-wrap items-center gap-3">
+      <div className="flex flex-row flex-wrap items-center justify-center gap-3">
         <button
           type="button"
           onClick={onPlay}
@@ -119,7 +115,7 @@ const ShaderControls = ({
 };
 
 ShaderControls.propTypes = {
-  fileName: PropTypes.string,
+  onClose: PropTypes.func,
   isPlaying: PropTypes.bool,
   isLooping: PropTypes.bool,
   isInitializing: PropTypes.bool,

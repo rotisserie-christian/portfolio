@@ -1,4 +1,3 @@
-export const DEMO_TRACK_FILE_NAME = 'Demo track';
 /** 16th-note grid. 64 steps is four bars, which is 8 seconds at this tempo. */
 export const DEMO_TRACK_BPM = 120;
 export const DEMO_TRACK_STEPS = 64;

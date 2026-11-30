@@ -10,7 +10,6 @@ import {
   DEMO_LEAD_ID,
   DEMO_MELODY,
   DEMO_TRACK_BPM,
-  DEMO_TRACK_FILE_NAME,
   DEMO_TRACK_STEPS,
   DEMO_TRACK_STEPS_PER_BAR,
 } from './demoTrack';
@@ -287,7 +286,6 @@ export const useShaderDemoTrack = () => {
   }, []);
 
   return {
-    fileName: DEMO_TRACK_FILE_NAME,
     duration: HYPNOSIS_DEMO_DURATION,
     isPlaying,
     isLooping,
