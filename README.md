@@ -24,10 +24,8 @@
 - **`vite`** - Frontend build tool and development server
 - **`typescript`** - Static type checking
 - **`terser`** - Javascript minification 
-
-# Testing
+### Testing
 - **`vitest`** - Testing framework
 - **`happy-dom`** - Simulated browser environment
 - **`@testing-library/react`** - React component testing utilities
 - **`@testing-library/jest-dom`** - Custom jest matchers for DOM testing
-
