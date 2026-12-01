@@ -73,7 +73,7 @@ export default function Home() {
                                 <h2 className="scroll-mt-28 text-2xl lg:text-3xl ubuntu-bold text-neutral-content/85 text-left">
                                     Summary
                                 </h2>
-                                <p className="text-base mt-4 ubuntu-regular text-neutral-content/75 text-left">
+                                <p className="text-base mt-4 ubuntu-regular text-neutral-content/75 text-left max-w-2xl">
                                     I started writing python scripts in 2020, then I got into webdev and making complex UIs with React. 
                                     Now I'm working on abstract music visuals.
                                 </p>
