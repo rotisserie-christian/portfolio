@@ -20,7 +20,6 @@
 - **`react-icons`** - Icon library
 ### Utilities 
 - **`react-router-dom`** - Client-side routing 
-- **`@supabase/supabase-js`** - Supabase client for data and auth
 - **`react-helmet-async`** - Head tag management for SEO
 - **`vite`** - Frontend build tool and development server
 - **`typescript`** - Static type checking

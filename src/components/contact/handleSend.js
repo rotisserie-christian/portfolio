@@ -1,5 +1,3 @@
-import { supabase } from "../../supabaseClient";
-
 /**
  * Validates and sends the message to the edge function.
  * @param {string} email 
@@ -29,12 +27,28 @@ export const handleSend = async (email, message, source = "home") => {
     }
 
     try {
-        const { error } = await supabase.functions.invoke("handle-message", {
-            body: { email: cleanEmail, message: cleanMessage, source },
-        });
+        const response = await fetch(
+            `${import.meta.env.VITE_SUPABASE_URL}/functions/v1/handle-message`,
+            {
+                method: "POST",
+                headers: {
+                    "Content-Type": "application/json",
+                    Authorization: `Bearer ${import.meta.env.VITE_SUPABASE_ANON_KEY}`,
+                    apikey: import.meta.env.VITE_SUPABASE_ANON_KEY,
+                },
+                body: JSON.stringify({ email: cleanEmail, message: cleanMessage, source }),
+            }
+        );
 
-        if (error) {
-            const errorMsg = typeof error === 'string' ? error : error.message || "Failed to send";
+        if (!response.ok) {
+            let errorMsg = "Failed to send";
+            try {
+                const body = await response.json();
+                const message = body?.error || body?.message;
+                if (typeof message === "string") errorMsg = message;
+            } catch {
+                // Non-JSON error body
+            }
             throw new Error(errorMsg);
         }
 
