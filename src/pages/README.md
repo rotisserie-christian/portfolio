@@ -1,6 +1,5 @@
 ### /src/pages
-- **`home/`** - Home page, its Projects section, music visuals and music composer demos, and integration test
-- **`Temp.jsx`** - Sandbox page for experimenting with new features
+- **`home/`** - Intro, projects, and contact form 
 
 ### Home integration test
 - Renders the Home child components

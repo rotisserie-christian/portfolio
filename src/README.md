@@ -1,8 +1,7 @@
 ### /src
-- **`/assets`** - Single shot audio samples and the logo
+- **`/assets`** - Audio samples, logo, and flag svg
 - **`/components`** - Feature directories 
-- **`/contexts`** - Shared state
-- **`/pages`** - Home page
+- **`/pages`** - Portfolio page 
 - **`/hooks`** - Shared hooks 
 - **`/utils`** - Shared utils 
 - **`RouteSwitch.jsx`** - Routes 
