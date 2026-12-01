@@ -1,6 +1,8 @@
-import { useState } from "react";
+import { lazy, Suspense, useState } from "react";
 import { ExpandableRow, ProjectLink, paragraphClass } from "@/components/ui/ExpandableRow";
-import ShaderDemo from "./ShaderDemo";
+import LoadingSpinner from "@/components/ui/LoadingSpinner";
+
+const ShaderDemo = lazy(() => import("./ShaderDemo"));
 
 const demoButtonClass = "btn btn-outline border-cyan-200/25 border-2 text-cyan-100";
 
@@ -36,7 +38,15 @@ export default function Projects({ onLoadStarfield, starfieldRowOpen = false }) 
                                 <ProjectLink href="https://crayonbrain.com/" label="Visit site" className="mt-0" />
                             </div>
                             {musicDemoOpen && (
-                                <ShaderDemo onClose={() => setMusicDemoOpen(false)} />
+                                <Suspense
+                                    fallback={(
+                                        <div className="mt-4 flex h-[500px] w-full items-center justify-center rounded-xl bg-black">
+                                            <LoadingSpinner label="Loading demo" className="text-cyan-100" />
+                                        </div>
+                                    )}
+                                >
+                                    <ShaderDemo onClose={() => setMusicDemoOpen(false)} />
+                                </Suspense>
                             )}
                             <p className={paragraphClass}>
                                 Reactivity comes from splitting the audio into a series of bands, and then wiring each of those to 
