@@ -1,5 +1,4 @@
 import { FaGithub, FaLinkedin } from "react-icons/fa";
-import { HiMenuAlt1 } from "react-icons/hi";
 import { Link } from "react-router-dom";
 
 export default function Navbar() {
@@ -15,11 +14,8 @@ export default function Navbar() {
     return (
         <nav className="sticky top-0 z-50 w-full bg-base-300/70 backdrop-blur-sm shadow-sm">
             <div className="flex items-center justify-between w-full">
-                <div className="flex flex-row items-center justify-between w-full max-w-7xl mx-auto py-2 px-4">
+                <div className="flex flex-row items-center justify-between w-full max-w-5xl mx-auto py-2 px-4">
                     <div className="dropdown">
-                        <div tabIndex={0} role="button" className="btn btn-ghost btn-circle" aria-label="Open navigation menu">
-                            <HiMenuAlt1 className="text-xl text-neutral-content/90" />
-                        </div>
                         <ul tabIndex={0} className="dropdown-content menu bg-base-200 rounded-box z-[1] w-52 p-2 shadow mt-4">
                             <li>
                                 <Link to="/" onClick={closeMenu} className={linkClass}>
