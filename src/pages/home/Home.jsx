@@ -6,10 +6,10 @@ import StarfieldDemo from "./StarfieldDemo";
 import Contact from "@/components/contact/Contact";
 import Footer from "@/components/ui/Footer";
 import ErrorBoundary from "@/components/ui/ErrorBoundary";
+import canadaFlag from "@/assets/ca.svg";
 
 export default function Home() {
     const location = useLocation();
-    const isChrome = /Chrome/.test(navigator.userAgent) && /Google Inc/.test(navigator.vendor);
     const [starfieldOpen, setStarfieldOpen] = useState(false);
     const [starfieldRowOpen, setStarfieldRowOpen] = useState(false);
 
@@ -63,7 +63,12 @@ export default function Home() {
                             Christian Waters
                         </h1>
                         <p className="text-lg lg:text-xl mt-3 text-neutral-content/85 text-left">
-                            {!isChrome && <span className="text-xl mr-2">🇨🇦</span>}Music Visuals Developer
+                            <img
+                                src={canadaFlag}
+                                alt=""
+                                className="mr-2 inline-block h-[1em] w-auto align-[-0.15em]"
+                            />
+                            Music Visuals Developer
                         </p>
                     </header>
 
