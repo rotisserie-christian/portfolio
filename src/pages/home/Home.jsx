@@ -75,7 +75,7 @@ export default function Home() {
                                 </h2>
                                 <p className="text-base mt-4 ubuntu-regular text-neutral-content/75 text-left">
                                     I started writing python scripts in 2020, then I got into webdev and making complex UIs with React. 
-                                    Now I'm learning about shaders, and working on a stock video library for abstract music visuals.
+                                    Now I'm working on abstract music visuals.
                                 </p>
                             </div>
                         </section>
