@@ -47,8 +47,8 @@ export default function Home() {
     return (
         <>
             <Helmet>
-                <title>Christian Waters | Developer Portfolio</title>
-                <meta name="description" content="Full stack creative tools developer in Saskatoon, Saskatchewan" />
+                <title>Christian Waters | Developer</title>
+                <meta name="description" content="Music visuals developer in Saskatoon, Canada, building audio-reactive shaders and a stock library of abstract visuals." />
                 <link rel="canonical" href="https://christianwaters.dev/" />
             </Helmet>
 
@@ -63,7 +63,7 @@ export default function Home() {
                             Christian Waters
                         </h1>
                         <p className="text-lg lg:text-xl mt-3 text-neutral-content/85 text-left">
-                            {!isChrome && <span className="text-xl mr-2">🇨🇦</span>}Creative Tools Developer
+                            {!isChrome && <span className="text-xl mr-2">🇨🇦</span>}Music Visuals Developer
                         </p>
                     </header>
 

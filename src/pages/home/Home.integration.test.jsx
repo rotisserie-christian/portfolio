@@ -51,10 +51,10 @@ describe('Home Page Integration', () => {
   it('sets the home page metadata', () => {
     renderHome();
 
-    expect(document.title).toBe('Christian Waters | Developer Portfolio');
+    expect(document.title).toBe('Christian Waters | Developer');
     expect(document.querySelector('meta[name="description"]')).toHaveAttribute(
       'content',
-      'Full stack creative tools developer in Saskatoon, Saskatchewan',
+      'Music visuals developer in Saskatoon, Canada, building audio-reactive shaders and a stock library of abstract visuals.',
     );
     expect(document.querySelector('link[rel="canonical"]')).toHaveAttribute(
       'href',
