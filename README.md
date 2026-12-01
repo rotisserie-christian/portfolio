@@ -1,10 +1,10 @@
 # Projects
 ### Music Visuals
-A [site](https://crayonbrain.com/) for creating reactive visuals from music
+- A [site](https://crayonbrain.com/) for creating reactive visuals from music
 ### Starfield Background
-A canvas starfield with an orbiting effect
+- A canvas starfield with an orbiting effect
 ### Prerendering for SPAs
-A post-build script that saves rendered routes as HTML
+- A post-build script that saves rendered routes as HTML
 
 # Dependencies 
 ### Audio / Visual 
