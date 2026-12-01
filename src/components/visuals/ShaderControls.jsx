@@ -1,8 +1,9 @@
 import { useRef } from 'react';
 import PropTypes from 'prop-types';
-import { FaPlay, FaStop, FaUndo } from 'react-icons/fa';
+import { FaPlay, FaStop } from 'react-icons/fa';
 import { MdLoop } from 'react-icons/md';
 import LoadingSpinner from '@/components/ui/LoadingSpinner';
+import { FaBackwardStep } from 'react-icons/fa6';
 
 const ShaderControls = ({
   onClose,
@@ -43,9 +44,19 @@ const ShaderControls = ({
       <div className="flex flex-row flex-wrap items-center justify-center gap-3">
         <button
           type="button"
+          onClick={onRestart}
+          disabled={isInitializing}
+          className="btn btn-sm w-24 bg-base-100 rounded-lg shadow-md text-neutral-content/85"
+          aria-label="Restart demo track"
+        >
+          <FaBackwardStep className="mr-1" />
+          Restart
+        </button>
+        <button
+          type="button"
           onClick={onPlay}
           disabled={isInitializing}
-          className={`btn bg-base-200 rounded-lg shadow-md ${isPlaying ? 'text-red-300' : 'text-cyan-200'}`}
+          className={`btn btn-sm w-24 bg-base-100 rounded-lg shadow-md ${isPlaying ? 'text-red-300' : 'text-cyan-200'}`}
           aria-label={isPlaying ? 'Stop demo track' : 'Play demo track'}
         >
           {isInitializing ? (
@@ -60,19 +71,8 @@ const ShaderControls = ({
 
         <button
           type="button"
-          onClick={onRestart}
-          disabled={isInitializing}
-          className="btn bg-base-200 rounded-lg shadow-md text-neutral-content/85"
-          aria-label="Restart demo track"
-        >
-          <FaUndo className="mr-1" />
-          Restart
-        </button>
-
-        <button
-          type="button"
           onClick={onToggleLoop}
-          className={`btn btn-sm rounded-lg bg-base-200 ${isLooping ? 'border-2 border-primary text-blue-300/85' : ''}`}
+          className={`btn rounded-lg btn-sm w-24 bg-base-100 ${isLooping ? 'border-2 border-primary text-blue-300/85' : ''}`}
           aria-pressed={isLooping}
           aria-label={isLooping ? 'Turn loop off' : 'Turn loop on'}
         >
@@ -81,7 +81,7 @@ const ShaderControls = ({
         </button>
       </div>
 
-      <div className="w-full">
+      <div className="w-full max-w-xl mx-auto">
         <input
           type="range"
           min={0}
