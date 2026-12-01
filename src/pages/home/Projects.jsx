@@ -40,11 +40,8 @@ export default function Projects({ onLoadStarfield, starfieldRowOpen = false }) 
                             )}
                             <p className={paragraphClass}>
                                 Reactivity comes from splitting the audio into a series of bands, and then wiring each of those to 
-                                different features on a canvas. 
-                            </p>
-                            <p className={paragraphClass}>
-                                For the logo pulse, bars are drawn around a mirrored semicircle, with bass wired to the top position and 
-                                treble around the edges. 
+                                different features on a canvas. For the logo pulse, bars are drawn around a mirrored semicircle, 
+                                with bass wired to the top position and treble around the edges. 
                             </p>
                             <p className={paragraphClass}>
                                 For the backdrop, waves emanate from the center in the shape of the audio&apos;s waveform. Sine waves 
@@ -77,8 +74,6 @@ export default function Projects({ onLoadStarfield, starfieldRowOpen = false }) 
                                 </div>
                                 <p className={paragraphClass}>
                                     Stars are drawn on the canvas at random coordinates, excluding a given radius around the center.
-                                </p>
-                                <p className={paragraphClass}>
                                     Each frame, the x and y offsets are used to compute the hypotenuse of a right triangle, 
                                     which determines the distance from the center.
                                 </p>
