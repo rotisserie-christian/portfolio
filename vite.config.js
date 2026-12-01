@@ -23,9 +23,6 @@ export default defineConfig({
             if (id.includes('tone')) {
               return 'tone-vendor';
             }
-            if (id.includes('three')) {
-              return 'three-vendor';
-            }
             if (id.includes('daisyui') || id.includes('tailwindcss')) {
               return 'ui-vendor';
             }
