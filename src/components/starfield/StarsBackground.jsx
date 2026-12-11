@@ -69,7 +69,7 @@ export const StarsBackground = ({
   return (
     <canvas
       ref={canvasRef}
-      className={cn("h-full w-full absolute inset-0 bg-white/3", className)}
+      className={cn("h-full w-full absolute inset-0", className)}
     />
   );
 };

@@ -45,7 +45,10 @@ export const useStarfieldAnimation = (
       }
 
       const { width, height } = currentCanvas;
-      ctx.clearRect(0, 0, width, height);
+      // Opaque fill: clearRect leaves the bitmap transparent, and Chrome
+      // composites those pixels as white (Firefox shows the parent through them).
+      ctx.fillStyle = "#000";
+      ctx.fillRect(0, 0, width, height);
 
       const center = {
         x: width / 2,
